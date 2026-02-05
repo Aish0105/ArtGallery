@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Indian Art Gallery</title>
+    <link rel="stylesheet" href="ArtGallery.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>🎨 Colors of India</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="#">Gallery</a>
+    </div>
+</nav>
+
+<h1 class="title">Indian Traditional Art Forms</h1>
+
+<!-- SEARCH BAR -->
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search art forms..." class="search-bar">
+    <span class="search-icon">🔍</span>
+</div>
+
+
+
+
+<!-- ================= GALLERY ================= -->
+
+<div class="gallery">
+
+    <a href="#m1" class="card"><img src="madhubani.webp"><h3>Madhubani</h3></a>
+    <a href="#m2" class="card"><img src="warli-painting.webp"><h3>Warli</h3></a>
+    <a href="#m3" class="card"><img src="tanjore.webp"><h3>Tanjore</h3></a>
+    <a href="#m4" class="card"><img src="kalamkari.webp"><h3>Kalamkari</h3></a>
+    <a href="#m5" class="card"><img src="pattachitra.webp"><h3>Pattachitra</h3></a>
+    <a href="#m6" class="card"><img src="gond.webp"><h3>Gond</h3></a>
+    <a href="#m7" class="card"><img src="miniature.webp"><h3>Miniature</h3></a>
+    <a href="#m8" class="card"><img src="phad.webp"><h3>Phad</h3></a>
+
+</div>
+
+
+
+<!-- ================= MODALS ================= -->
+
+<div id="m1" class="modal"><div class="box"><a href="#">✖</a><h2>Madhubani</h2><p>Madhubani painting originated in Bihar and is known for its bright colors, intricate patterns, and themes inspired by nature, mythology, and daily village life. The art is traditionally created using fingers, twigs, and natural dyes, giving it a unique handmade charm.</p></div></div>
+<div id="m2" class="modal"><div class="box"><a href="#">✖</a><h2>Warli</h2><p>
+Warli art comes from the tribal communities of Maharashtra and uses simple geometric shapes like circles, triangles, and lines to depict daily activities, farming, dancing, and celebrations. Its minimal white-on-brown style makes it elegant and timeless.
+</p></div></div>
+<div id="m3" class="modal"><div class="box"><a href="#">✖</a><h2>Tanjore</h2><p>
+Tanjore painting from Tamil Nadu is famous for its rich colors, gold foil work, and divine figures of Hindu gods and goddesses. These paintings have a royal and embossed look, often used to decorate temples and homes.
+</p>
+</div></div>
+<div id="m4" class="modal"><div class="box"><a href="#">✖</a><h2>Kalamkari</h2><p>
+Kalamkari is a traditional hand-painted textile art from Andhra Pradesh where artists use a bamboo pen to draw detailed mythological stories and floral designs on fabric. Natural dyes and storytelling themes make it culturally significant.
+</p>
+</div></div>
+<div id="m5" class="modal"><div class="box"><a href="#">✖</a><h2>Pattachitra</h2><p>
+Pattachitra is an ancient art form of Odisha that combines painting and storytelling. It features mythological tales, temple traditions, and folk stories painted with fine lines and natural colors on cloth or dried palm leaves.
+</p>
+</div></div>
+<div id="m6" class="modal"><div class="box"><a href="#">✖</a><h2>Gond</h2><p>
+Gond art is a tribal painting style from Madhya Pradesh that celebrates nature, animals, and folklore. Artists use dots, lines, and bright colors to create detailed patterns, giving each painting a lively and rhythmic feel.
+</p>
+</div></div>
+<div id="m7" class="modal"><div class="box"><a href="#">✖</a><h2>Miniature</h2><p>
+Indian Miniature paintings developed in Rajasthan and Mughal courts and are known for their small size, delicate brushwork, and fine detailing. They often depict royal life, battles, love stories, and historical events.
+</p>
+</div></div>
+<div id="m8" class="modal"><div class="box"><a href="#">✖</a><h2>Phad</h2><p>
+Phad painting is a traditional scroll art of Rajasthan used to narrate heroic tales and folk legends. These large cloth paintings are colorful, dramatic, and were historically carried by storytellers during village performances.
+</p>
+</div></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>🎨 Colors of India</h3>
+            <p>Celebrating the rich tapestry of Indian traditional art forms</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-section">
+            <h4>Follow Us</h4>
+            <p>Stay connected with Indian art culture</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Colors of India. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            if (title.includes(searchTerm)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    // Close modal on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const openModal = document.querySelector('.modal:target');
+            if (openModal) {
+                window.location.hash = '';
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
